@@ -1,0 +1,385 @@
+[
+  {
+    "action": "grant-desk",
+    "data": {
+      "desk": "operator",
+      "revision": 1,
+      "allow": [
+        "field",
+        "commercial"
+      ],
+      "deny": [
+        "commercial"
+      ]
+    },
+    "expect": {
+      "desk": "operator",
+      "revision": 1
+    }
+  },
+  {
+    "action": "desk-access",
+    "data": {
+      "desk": "operator",
+      "at": 600000
+    },
+    "expect": {
+      "audiences": [
+        "field"
+      ]
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "record-1",
+      "version": 1,
+      "caption": "Outbound loader manifest",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "shipment": "mu-91410",
+        "document": "manifest",
+        "role": "carrier",
+        "location": "bay-5",
+        "captured": 500100,
+        "verified": 501200,
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "expect": {
+      "version": 1,
+      "enabled": true,
+      "source": "record-1"
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "record-2",
+      "version": 1,
+      "caption": "Signed late-delivery scan",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "shipment": "mu-91410",
+        "document": "delivery-note",
+        "role": "receiver",
+        "location": "bay-5",
+        "captured": 501100,
+        "verified": 501400,
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    "expect": {
+      "version": 1,
+      "enabled": true,
+      "source": "record-2"
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "malformed",
+      "version": 1,
+      "caption": "Outbound loader manifest",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "shipment": "mu-91410",
+        "document": "manifest",
+        "role": "carrier",
+        "location": "bay-5",
+        "captured": 500100,
+        "verified": 501200,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "error": 422
+  },
+  {
+    "action": "check-shipment-proof",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "shipment": "mu-91410",
+        "issue": "late",
+        "location": "bay-5",
+        "shipped": 500000,
+        "delivered": 501100
+      }
+    },
+    "expect": {
+      "policy_revision": 1,
+      "source_generation": 2
+    }
+  },
+  {
+    "action": "assemble-claim-dossier",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "shipment": "mu-91410",
+        "issue": "late",
+        "location": "bay-5",
+        "shipped": 500000,
+        "delivered": 501100
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "version": 1,
+      "answer": "first-shift"
+    }
+  },
+  {
+    "action": "read-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "shipment": "mu-91410",
+        "issue": "late",
+        "location": "bay-5",
+        "shipped": 500000,
+        "delivered": 501100
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "version": 1,
+      "evidence_at": 600000
+    }
+  },
+  {
+    "action": "queue-delivery",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "shipment": "mu-91410",
+        "issue": "late",
+        "location": "bay-5",
+        "shipped": 500000,
+        "delivered": 501100
+      },
+      "version": 1,
+      "answer": "first-shift",
+      "delivery": "filing-004",
+      "channel": "adjuster-packet"
+    },
+    "expect": {
+      "state": "pending",
+      "channel": "adjuster-packet"
+    }
+  },
+  {
+    "action": "preview-delivery",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "shipment": "mu-91410",
+        "issue": "late",
+        "location": "bay-5",
+        "shipped": 500000,
+        "delivered": 501100
+      },
+      "version": 1,
+      "answer": "first-shift",
+      "delivery": "filing-004",
+      "channel": "adjuster-packet"
+    },
+    "expect": {
+      "status": "complete",
+      "answer_version": 1
+    }
+  },
+  {
+    "action": "explain-check-shipment-proof",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "shipment": "mu-91410",
+        "issue": "damage",
+        "location": "bay-5",
+        "shipped": 500000,
+        "delivered": 501100
+      }
+    },
+    "expect": {
+      "decision": "insufficient"
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "record-1",
+      "version": 2,
+      "caption": "Outbound loader manifest",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "shipment": "mu-91410",
+        "document": "manifest",
+        "role": "carrier",
+        "location": "bay-5",
+        "captured": 500100,
+        "verified": 501200,
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "quality": "blurred"
+      }
+    },
+    "expect": {
+      "version": 2,
+      "source": "record-1"
+    }
+  },
+  {
+    "action": "explain-check-shipment-proof",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "shipment": "mu-91410",
+        "issue": "late",
+        "location": "bay-5",
+        "shipped": 500000,
+        "delivered": 501100
+      }
+    },
+    "expect": {
+      "decision": "request-proof"
+    }
+  },
+  {
+    "action": "read-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "shipment": "mu-91410",
+        "issue": "late",
+        "location": "bay-5",
+        "shipped": 500000,
+        "delivered": 501100
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "error": 410
+  },
+  {
+    "action": "reconcile-deliveries",
+    "data": {
+      "desk": "operator",
+      "at": 600000
+    },
+    "expect": {
+      "eligible": [],
+      "invalidated": [
+        {
+          "delivery": "filing-004",
+          "reason": "answer_stale"
+        }
+      ]
+    }
+  },
+  {
+    "action": "cancel-delivery",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "shipment": "mu-91410",
+        "issue": "late",
+        "location": "bay-5",
+        "shipped": 500000,
+        "delivered": 501100
+      },
+      "version": 1,
+      "answer": "first-shift",
+      "delivery": "filing-004",
+      "channel": "adjuster-packet"
+    },
+    "expect": {
+      "state": "canceled"
+    }
+  },
+  {
+    "action": "assemble-claim-dossier",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "shipment": "mu-91410",
+        "issue": "late",
+        "location": "bay-5",
+        "shipped": 500000,
+        "delivered": 501100
+      },
+      "version": 2,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "version": 2
+    }
+  },
+  {
+    "action": "answer-diff",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "shipment": "mu-91410",
+        "issue": "late",
+        "location": "bay-5",
+        "shipped": 500000,
+        "delivered": 501100
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "changed": []
+    }
+  },
+  {
+    "action": "block-desk",
+    "data": {
+      "desk": "operator",
+      "revision": 1,
+      "at": 600000,
+      "reason": "shift ended"
+    },
+    "expect": {
+      "blocked": true
+    }
+  },
+  {
+    "action": "read-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "shipment": "mu-91410",
+        "issue": "late",
+        "location": "bay-5",
+        "shipped": 500000,
+        "delivered": 501100
+      },
+      "version": 2,
+      "answer": "first-shift"
+    },
+    "error": 403
+  }
+]

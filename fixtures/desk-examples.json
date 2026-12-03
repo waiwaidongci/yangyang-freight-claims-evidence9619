@@ -1,0 +1,101 @@
+{
+  "desk": {
+    "desk": "operator",
+    "revision": 1,
+    "allow": [
+      "field",
+      "commercial"
+    ],
+    "deny": [
+      "commercial"
+    ]
+  },
+  "query": {
+    "shipment": "mu-91410",
+    "issue": "late",
+    "location": "bay-5",
+    "shipped": 500000,
+    "delivered": 501100
+  },
+  "source": {
+    "source": "record-1",
+    "version": 1,
+    "caption": "Outbound loader manifest",
+    "effective": 0,
+    "expires": 750000,
+    "audience": "field",
+    "details": {
+      "shipment": "mu-91410",
+      "document": "manifest",
+      "role": "carrier",
+      "location": "bay-5",
+      "captured": 500100,
+      "verified": 501200,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "after": {
+    "status": "request-proof",
+    "proof_count": 1,
+    "missing": [
+      "manifest"
+    ]
+  },
+  "result": {
+    "status": "complete",
+    "proof_count": 2,
+    "missing": []
+  },
+  "dirty": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "amend": {
+    "quality": "blurred"
+  },
+  "sources": [
+    {
+      "source": "record-1",
+      "version": 1,
+      "caption": "Outbound loader manifest",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "shipment": "mu-91410",
+        "document": "manifest",
+        "role": "carrier",
+        "location": "bay-5",
+        "captured": 500100,
+        "verified": 501200,
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "source": "record-2",
+      "version": 1,
+      "caption": "Signed late-delivery scan",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "shipment": "mu-91410",
+        "document": "delivery-note",
+        "role": "receiver",
+        "location": "bay-5",
+        "captured": 501100,
+        "verified": 501400,
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    }
+  ],
+  "canary_query": {
+    "issue": "damage"
+  },
+  "canary_result": {
+    "status": "insufficient",
+    "proof_count": 0
+  },
+  "query_action": "check-shipment-proof",
+  "answer_action": "assemble-claim-dossier",
+  "channel": "adjuster-packet"
+}
