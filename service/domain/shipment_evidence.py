@@ -90,11 +90,24 @@ def parse_record(value):
     exported = enum(value.get("quality", "original"), {"original", "copy", "blurred"}, "quality")
     captured = integer(value["captured"], "captured")
     verified = integer(value["verified"], "verified", captured)
-    return {"shipment": identifier(value["shipment"]),
-            "document": enum(value["document"], DOCUMENTS, "document"),
-            "role": enum(value["role"], ROLES, "filing party"),
-            "location": identifier(value["location"]),
-            "captured": captured, "verified": verified, "sha256": digest, "quality": exported}
+    document = enum(value["document"], DOCUMENTS, "document")
+    proves = value.get("proves", [document])
+    if not isinstance(proves, list) or not proves or len(proves) > len(DOCUMENTS):
+        raise ValueError(f"proves must list between 1 and {len(DOCUMENTS)} document kinds")
+    proves = [enum(item, DOCUMENTS, "proved document") for item in proves]
+    if document not in proves or len(set(proves)) != len(proves):
+        raise ValueError("proves must include the primary document exactly once")
+    original = value.get("original")
+    if original is not None:
+        original = identifier(original)
+    record = {"shipment": identifier(value["shipment"]),
+              "document": document, "proves": sorted(proves),
+              "role": enum(value["role"], ROLES, "filing party"),
+              "location": identifier(value["location"]),
+              "captured": captured, "verified": verified, "sha256": digest, "quality": exported}
+    if original is not None:
+        record["original"] = original
+    return record
 
 
 def parse_query(value):
@@ -128,6 +141,22 @@ def gather(entries, query):
             continue
         grouped.setdefault(data["document"], []).append(row)
     return grouped
+
+
+def prove_slots(row, query, requirements=None):
+    """Document kinds an eligible attachment may stand in for on this claim."""
+    data = row["details"]
+    requirements = ISSUES[query["issue"]] if requirements is None else requirements
+    slots = []
+    for document in data.get("proves", [data["document"]]):
+        if document not in requirements or data["role"] not in requirements[document]:
+            continue
+        if data["quality"] == "blurred":
+            continue
+        start, end = source_window(query, document)
+        if start <= data["captured"] <= end:
+            slots.append(document)
+    return slots
 
 
 def resolve(options):

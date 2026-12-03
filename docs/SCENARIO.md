@@ -24,3 +24,7 @@
 | 18 | `answer-diff` | changed |
 | 19 | `block-desk` | blocked |
 | 20 | `read-answer` | HTTP 403 |
+
+按件签收与结案的完整演示见 `fixtures/claims-example.json`。它依次开通理赔、发布两份附件、给出最少推荐、按摘要签收其中一份、结案失败、发布补报附件、再签收其余项并回读结案用证。
+
+在新数据库中可用 `python3 -m service --db state/claims.sqlite3 demo --scenario fixtures/claims-example.json` 回放。

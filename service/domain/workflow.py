@@ -1,6 +1,7 @@
 """Bind operations for the CLI and HTTP entry points."""
 
-from . import proof_register, claim_audiences, shipment_evidence, dossier_assembly, adjuster_outbox
+from . import (proof_register, claim_audiences, shipment_evidence, dossier_assembly,
+               adjuster_outbox, claim_evidence)
 
 
 def configure(db):
@@ -8,6 +9,7 @@ def configure(db):
     claim_audiences.configure(db)
     dossier_assembly.configure(db)
     adjuster_outbox.configure(db)
+    claim_evidence.configure(db)
 
 
 ACTIONS = {
@@ -22,6 +24,11 @@ ACTIONS = {
     "preview-grant": claim_audiences.preview_change,
     "check-shipment-proof": shipment_evidence.search,
     "explain-check-shipment-proof": shipment_evidence.search_explain,
+    "open-claim": claim_evidence.open_claim,
+    "recommend-claim-proof": claim_evidence.recommendation_request,
+    "sign-claim-proof": claim_evidence.sign,
+    "close-claim": claim_evidence.close_claim,
+    "read-claim": claim_evidence.read_claim,
     "assemble-claim-dossier": dossier_assembly.build,
     "read-answer": dossier_assembly.read,
     "answer-metadata": dossier_assembly.metadata,

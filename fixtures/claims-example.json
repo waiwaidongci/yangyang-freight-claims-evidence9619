@@ -1,0 +1,76 @@
+[
+  {
+    "action": "grant-desk",
+    "data": {"desk": "operator", "revision": 1, "allow": ["field"], "deny": []},
+    "expect": {"desk": "operator", "revision": 1}
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "manifest-1", "version": 1, "audience": "field",
+      "caption": "Outbound loader manifest", "effective": 0,
+      "details": {"shipment": "mu-7021", "document": "manifest", "role": "carrier",
+                  "location": "bay-9", "captured": 500150, "verified": 500300,
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+    },
+    "expect": {"version": 1, "source": "manifest-1"}
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "note-1", "version": 1, "audience": "field",
+      "caption": "Signed late-delivery scan", "effective": 0,
+      "details": {"shipment": "mu-7021", "document": "delivery-note", "role": "receiver",
+                  "location": "bay-9", "captured": 500250, "verified": 500400,
+                  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+    },
+    "expect": {"version": 1, "source": "note-1"}
+  },
+  {
+    "action": "open-claim",
+    "data": {"claim": "claim-045", "desk": "operator", "at": 600000,
+             "query": {"shipment": "mu-7021", "issue": "late", "location": "bay-9",
+                       "shipped": 500000, "delivered": 500250}},
+    "expect": {"status": "open", "remaining": ["delivery-note", "manifest"]}
+  },
+  {
+    "action": "recommend-claim-proof",
+    "data": {"claim": "claim-045", "desk": "operator", "at": 600000},
+    "expect": {"status": "open",
+               "recommendation_digest": "a7902a976cd19e34bfe089c8adead4b05bd9aa83f585735dbaa1444ff3f98f46"}
+  },
+  {
+    "action": "sign-claim-proof",
+    "data": {"claim": "claim-045", "desk": "operator", "at": 600000,
+             "source": "manifest-1", "version": 1,
+             "recommendation_digest": "a7902a976cd19e34bfe089c8adead4b05bd9aa83f585735dbaa1444ff3f98f46"},
+    "expect": {"status": "open", "remaining": ["delivery-note"]}
+  },
+  {
+    "action": "close-claim",
+    "data": {"claim": "claim-045", "desk": "operator", "at": 600000},
+    "error": 409
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "note-2", "version": 1, "audience": "field",
+      "caption": "Warehouse delivery receipt", "effective": 0,
+      "details": {"shipment": "mu-7021", "document": "delivery-note", "role": "receiver",
+                  "location": "bay-9", "captured": 500260, "verified": 500500,
+                  "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}
+    },
+    "expect": {"version": 1, "source": "note-2"}
+  },
+  {
+    "action": "sign-claim-proof",
+    "data": {"claim": "claim-045", "desk": "operator", "at": 600000,
+             "source": "note-1", "version": 1},
+    "expect": {"status": "closed"}
+  },
+  {
+    "action": "read-claim",
+    "data": {"claim": "claim-045", "desk": "operator", "at": 600000},
+    "expect": {"status": "closed"}
+  }
+]
